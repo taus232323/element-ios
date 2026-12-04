@@ -239,7 +239,7 @@
 		22CB05140BD0AC47BD727537 /* SecureBackupControllerMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65AD9F6E693E19E62953681A /* SecureBackupControllerMock.swift */; };
 		2337F3B0FA698EC52933F3C8 /* VoiceMessageRecorderProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0AAB3BFC26E009FA34459CB /* VoiceMessageRecorderProtocol.swift */; };
 		2359C8AC62F20395C557E6BA /* PresenceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BFBF61F75E457C33C1DC75A /* PresenceService.swift */; };
-		2390329F7F6A2C94B01DA877 /* Sentry-Static in Frameworks */ = {isa = PBXBuildFile; productRef = 0E37ACEC230069EE6FDD4B6B /* Sentry-Static */; };
+		2390329F7F6A2C94B01DA877 /* Sentry-Dynamic in Frameworks */ = {isa = PBXBuildFile; productRef = BACB5A3430A959C56DACE252 /* Sentry-Dynamic */; };
 		23B6E48E6B989A33E4CC71B9 /* BadgeLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AE655FF2B90D15007FEFDC7 /* BadgeLabel.swift */; };
 		241185336AEFC22F7C785D98 /* BugReportScreenViewModelProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 633ECF304E6314B571BE2EF1 /* BugReportScreenViewModelProtocol.swift */; };
 		24CC141E9A6C0B7E3E641A6D /* VoiceMessageRecordingButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26456E308301DED6105FB5A1 /* VoiceMessageRecordingButton.swift */; };
@@ -664,7 +664,7 @@
 		64AD01BD996B5952712E6084 /* CallNotificationRoomTimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3826AB9BA22CD4473566A7B2 /* CallNotificationRoomTimelineView.swift */; };
 		64C8666B40406A751B82DE63 /* DeactivateAccountScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E60A5B6ABEC664B2EE4CF83 /* DeactivateAccountScreen.swift */; };
 		64EAD7ABE65316364C81E471 /* AppAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65600D31AF34E687AEE52519 /* AppAppearance.swift */; };
-		64EEC6EE67D48EB0318D77AB /* Sentry-Static in Frameworks */ = {isa = PBXBuildFile; productRef = 8D08ABFE38C0FB500A39B912 /* Sentry-Static */; };
+		64EEC6EE67D48EB0318D77AB /* Sentry-Dynamic in Frameworks */ = {isa = PBXBuildFile; productRef = F428E48DD6EC0A1D3EAFEF18 /* Sentry-Dynamic */; };
 		64FCC0AB3888CE7B9026FD03 /* CallScreenModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83BCAE189205F6051B022299 /* CallScreenModels.swift */; };
 		654C8CED64D2D81DB4D47541 /* BugReportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63ACECC0CAD79F14B2F4852B /* BugReportTests.swift */; };
 		65BECAF7B49D348C8647ED2F /* Application.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7423B9C9A48464ED7CC7389E /* Application.swift */; };
@@ -1183,7 +1183,7 @@
 		B2B4CF6BDED175B7AB9FF23C /* MenuSheetLabelStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8909DD8917FFCA69D6081F90 /* MenuSheetLabelStyle.swift */; };
 		B2EB3322FC2A056B11701B56 /* RoomDetailsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D6AD33E21670CCA57670D9A /* RoomDetailsScreen.swift */; };
 		B30EDCD630FD3481F216A4B1 /* VoiceMessageCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73897F40384D0D5AAB66B9AF /* VoiceMessageCacheTests.swift */; };
-		B3209D7B3268C8B47F642302 /* Sentry-Static in Frameworks */ = {isa = PBXBuildFile; productRef = 64EFDA2BE52CFC834869FE2A /* Sentry-Static */; };
+		B3209D7B3268C8B47F642302 /* Sentry-Dynamic in Frameworks */ = {isa = PBXBuildFile; productRef = B33950AD120A2AB6D27D7B19 /* Sentry-Dynamic */; };
 		B346B87C77C03608FDADC301 /* SwiftState in Frameworks */ = {isa = PBXBuildFile; productRef = CA74832F006357DABD003194 /* SwiftState */; };
 		B377C2803B3867FDD18E3F2E /* InviteScreenCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66AA925E577134AD97A85E2B /* InviteScreenCoordinator.swift */; };
 		B37B88BD5D196B634381264E /* PinnedEventsTimelineScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1D11B0C5613338BE63ADE6B /* PinnedEventsTimelineScreen.swift */; };
@@ -1960,6 +1960,7 @@
 		179055B00A77348587DDE9B8 /* ComposerDraftServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerDraftServiceProtocol.swift; sourceTree = "<group>"; };
 		17CDFD9981518B92653E6DB0 /* BlockedUsersScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockedUsersScreen.swift; sourceTree = "<group>"; };
 		17DDF8408F217B2ABD3C8F45 /* TextBasedRoomTimelineItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextBasedRoomTimelineItem.swift; sourceTree = "<group>"; };
+		17F2803196A27534947C84EE /* SwiftOGG */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SwiftOGG; path = Components/SwiftOGG; sourceTree = SOURCE_ROOT; };
 		18359B38308E7576904483C3 /* SettingsScreenViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreenViewModelTests.swift; sourceTree = "<group>"; };
 		184184A8058065CDFA45E01A /* CXCallControllerMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CXCallControllerMock.swift; sourceTree = "<group>"; };
 		18F03634F16BC540F6C09FF7 /* CallInviteRoomTimelineItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallInviteRoomTimelineItem.swift; sourceTree = "<group>"; };
@@ -2087,6 +2088,7 @@
 		2F2605DACB7F1E167B818477 /* NativeCallStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeCallStyle.swift; sourceTree = "<group>"; };
 		2F2FAE2412732A13A383C252 /* nl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		2F335996987545D629664AAE /* TimelineMediaFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineMediaFrame.swift; sourceTree = "<group>"; };
+		2F3F8EF9AA8C781A3BE6732D /* Sentry */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Sentry; path = Components/Sentry; sourceTree = SOURCE_ROOT; };
 		2F4C9ADA83C8A9CFE5031316 /* ReportContentScreenCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportContentScreenCoordinator.swift; sourceTree = "<group>"; };
 		2FCC3B78E14FAD1926DF0F79 /* RoomScreenViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomScreenViewModel.swift; sourceTree = "<group>"; };
 		2FEB13A9227EF4060560F1CE /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = id; path = id.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
@@ -3459,7 +3461,7 @@
 				07BA617F1D1E0E78AC924FA3 /* Kingfisher in Frameworks */,
 				2F8B16EC1A6C3044B9D8252D /* SwiftState in Frameworks */,
 				9EB58D092E337CDA4967B107 /* GZIP in Frameworks */,
-				2390329F7F6A2C94B01DA877 /* Sentry-Static in Frameworks */,
+				2390329F7F6A2C94B01DA877 /* Sentry-Dynamic in Frameworks */,
 				AC564B745A31E76FA6A3E26E /* Collections in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -3498,7 +3500,7 @@
 				88776B1405312437BBCB928E /* PostHog in Frameworks */,
 				B346B87C77C03608FDADC301 /* SwiftState in Frameworks */,
 				2D563CABB22BD2AFB6A6DB31 /* GZIP in Frameworks */,
-				64EEC6EE67D48EB0318D77AB /* Sentry-Static in Frameworks */,
+				64EEC6EE67D48EB0318D77AB /* Sentry-Dynamic in Frameworks */,
 				05D1B28403630E3C32DAE07D /* SnapshotTesting in Frameworks */,
 				349BAD6D07EA03BFAD9260A0 /* Collections in Frameworks */,
 				D82D9E52CD138AF887321703 /* SwiftOGG in Frameworks */,
@@ -3559,7 +3561,7 @@
 				59A4BE2D9D692AF00A8C5E48 /* PostHog in Frameworks */,
 				F1522D490DC7C26EC4E27FC1 /* SwiftState in Frameworks */,
 				C25460A9986DCF163C2707CF /* GZIP in Frameworks */,
-				B3209D7B3268C8B47F642302 /* Sentry-Static in Frameworks */,
+				B3209D7B3268C8B47F642302 /* Sentry-Dynamic in Frameworks */,
 				CDE46CCD737DF1D35937403D /* Version in Frameworks */,
 				6A092ED880396187081EEFA3 /* Emojibase in Frameworks */,
 				3DF0D9F739AA908A47D61955 /* WysiwygComposer in Frameworks */,
@@ -4288,6 +4290,8 @@
 			children = (
 				43DA53473ADCCAB626A2F69A /* BuildExtensions */,
 				6EB779A4820CDD65B13C4DE4 /* compound-ios */,
+				2F3F8EF9AA8C781A3BE6732D /* Sentry */,
+				17F2803196A27534947C84EE /* SwiftOGG */,
 			);
 			name = Packages;
 			sourceTree = "<group>";
@@ -7868,7 +7872,7 @@
 				6A5BFCC94E4F83FEF7D15D2E /* PostHog */,
 				CA74832F006357DABD003194 /* SwiftState */,
 				9F4B99132A3482F44896C041 /* GZIP */,
-				8D08ABFE38C0FB500A39B912 /* Sentry-Static */,
+				F428E48DD6EC0A1D3EAFEF18 /* Sentry-Dynamic */,
 				D8696BC6C431C6C6FF088DE2 /* SnapshotTesting */,
 				27464DDC8F4E4D41FE5875FC /* Collections */,
 				EB04433BA86B28139D6D98D9 /* SwiftOGG */,
@@ -7898,7 +7902,7 @@
 				D04DABDF5AB9F42EBB3252F8 /* Kingfisher */,
 				F96FF08DFC74EB0E03CDF57E /* SwiftState */,
 				A3CE45CDE37A940A9DADC156 /* GZIP */,
-				0E37ACEC230069EE6FDD4B6B /* Sentry-Static */,
+				BACB5A3430A959C56DACE252 /* Sentry-Dynamic */,
 				D581312EF78980CD6E2B913E /* Collections */,
 			);
 			productName = IntegrationTests;
@@ -8034,7 +8038,7 @@
 				21B0A15FA6FC36F961B5FF5E /* PostHog */,
 				E4B8E17DA899349EE1C4A657 /* SwiftState */,
 				6D40247369BB82D7379C37FE /* GZIP */,
-				64EFDA2BE52CFC834869FE2A /* Sentry-Static */,
+				B33950AD120A2AB6D27D7B19 /* Sentry-Dynamic */,
 				4AA52EFC012901B5A7F72BD0 /* Version */,
 				FFB73B3D4B37AEE4CE7C2A06 /* Emojibase */,
 				B0CE8DEC328C0E1D9A253577 /* WysiwygComposer */,
@@ -8264,16 +8268,16 @@
 				E33B2F0EF4CEAFD66DCB5AAF /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */,
 				E8FF885BDF2287E8B6417C4B /* XCRemoteSwiftPackageReference "matrix-rust-components-swift" */,
 				0E7EAC2D099CFDF177B71896 /* XCRemoteSwiftPackageReference "posthog-ios" */,
-				329085ED9CE23CBE7B2BAD0F /* XCRemoteSwiftPackageReference "sentry-apple-binaries" */,
 				370B8BB4A0BBED0B56FCCE14 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
 				D15CF1BBB3A50D2E9C4B2DAA /* XCRemoteSwiftPackageReference "SwiftUI-Flow" */,
-				2744FD0CDD593379371D1B4D /* XCRemoteSwiftPackageReference "swift-ogg" */,
 				BE1F75CFF8CB23D97325DE4F /* XCRemoteSwiftPackageReference "SwiftSoup" */,
 				E28F86EC3CBC9469E6CF2718 /* XCRemoteSwiftPackageReference "SwiftState" */,
 				9EB1CE2C8B18471EC6805895 /* XCRemoteSwiftPackageReference "Version" */,
 				67C687A202B2C209433F47C9 /* XCRemoteSwiftPackageReference "matrix-rich-text-editor-swift" */,
 				D736C323414A959A283D7131 /* XCLocalSwiftPackageReference "Components/BuildExtensions" */,
 				09946FF52A3ECAA5B20AA41B /* XCLocalSwiftPackageReference "compound-ios" */,
+				5A1F1427C5596ADE0898B5F5 /* XCLocalSwiftPackageReference "Components/Sentry" */,
+				4871FA10908F20A788105C4C /* XCLocalSwiftPackageReference "Components/SwiftOGG" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D7AFCD8AEF515EE66A7D7160 /* Products */;
@@ -10584,7 +10588,7 @@
 				IS_NIGHTLY_BUILD = NO;
 				KEYCHAIN_ACCESS_GROUP_IDENTIFIER = "$(DEVELOPMENT_TEAM).$(BASE_BUNDLE_IDENTIFIER)";
 				MACOSX_DEPLOYMENT_TARGET = 14.5;
-				MARKETING_VERSION = 26.11.4;
+				MARKETING_VERSION = 26.12.3;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -11131,7 +11135,7 @@
 				IS_NIGHTLY_BUILD = NO;
 				KEYCHAIN_ACCESS_GROUP_IDENTIFIER = "$(DEVELOPMENT_TEAM).$(BASE_BUNDLE_IDENTIFIER)";
 				MACOSX_DEPLOYMENT_TARGET = 14.5;
-				MARKETING_VERSION = 26.11.4;
+				MARKETING_VERSION = 26.12.3;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCTION_APP_NAME = Arcana;
@@ -11272,6 +11276,14 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = "compound-ios";
 		};
+		4871FA10908F20A788105C4C /* XCLocalSwiftPackageReference "Components/SwiftOGG" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Components/SwiftOGG;
+		};
+		5A1F1427C5596ADE0898B5F5 /* XCLocalSwiftPackageReference "Components/Sentry" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Components/Sentry;
+		};
 		D736C323414A959A283D7131 /* XCLocalSwiftPackageReference "Components/BuildExtensions" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Components/BuildExtensions;
@@ -11311,14 +11323,6 @@
 				version = 1.2;
 			};
 		};
-		2744FD0CDD593379371D1B4D /* XCRemoteSwiftPackageReference "swift-ogg" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/element-hq/swift-ogg";
-			requirement = {
-				kind = exactVersion;
-				version = 0.0.4;
-			};
-		};
 		28BE885511D35D857BEE5C93 /* XCRemoteSwiftPackageReference "Mantis" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/guoyingtao/Mantis";
@@ -11333,14 +11337,6 @@
 			requirement = {
 				kind = exactVersion;
 				version = 0.28.2;
-			};
-		};
-		329085ED9CE23CBE7B2BAD0F /* XCRemoteSwiftPackageReference "sentry-apple-binaries" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/getsentry/sentry-apple-binaries";
-			requirement = {
-				kind = exactVersion;
-				version = 9.33.0;
 			};
 		};
 		332087728D32631B2414A6B1 /* XCRemoteSwiftPackageReference "swift-algorithms" */ = {
@@ -11511,11 +11507,6 @@
 			package = 332087728D32631B2414A6B1 /* XCRemoteSwiftPackageReference "swift-algorithms" */;
 			productName = Algorithms;
 		};
-		0E37ACEC230069EE6FDD4B6B /* Sentry-Static */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 329085ED9CE23CBE7B2BAD0F /* XCRemoteSwiftPackageReference "sentry-apple-binaries" */;
-			productName = "Sentry-Static";
-		};
 		1423CD1D375EB8BCD2219D71 /* Compound */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Compound;
@@ -11623,11 +11614,6 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = Compound;
 		};
-		64EFDA2BE52CFC834869FE2A /* Sentry-Static */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 329085ED9CE23CBE7B2BAD0F /* XCRemoteSwiftPackageReference "sentry-apple-binaries" */;
-			productName = "Sentry-Static";
-		};
 		684F7364FEB0E5495EF22B88 /* Kingfisher */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 8019BB0D5E43366265263E63 /* XCRemoteSwiftPackageReference "Kingfisher" */;
@@ -11689,7 +11675,6 @@
 		};
 		8099F3784B8D3BB69708C898 /* SwiftOGG */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2744FD0CDD593379371D1B4D /* XCRemoteSwiftPackageReference "swift-ogg" */;
 			productName = SwiftOGG;
 		};
 		85D6D2E8ED86F34E1E45776E /* LRUCache */ = {
@@ -11701,11 +11686,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 3DEA37D5422B2C1240626303 /* XCRemoteSwiftPackageReference "KeychainAccess" */;
 			productName = KeychainAccess;
-		};
-		8D08ABFE38C0FB500A39B912 /* Sentry-Static */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 329085ED9CE23CBE7B2BAD0F /* XCRemoteSwiftPackageReference "sentry-apple-binaries" */;
-			productName = "Sentry-Static";
 		};
 		9476163546B4FFC1C908DBE5 /* SwiftSoup */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -11752,10 +11732,18 @@
 			package = 67C687A202B2C209433F47C9 /* XCRemoteSwiftPackageReference "matrix-rich-text-editor-swift" */;
 			productName = WysiwygComposer;
 		};
+		B33950AD120A2AB6D27D7B19 /* Sentry-Dynamic */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = "Sentry-Dynamic";
+		};
 		B9C41E13E7313C1001B9AF8F /* Kingfisher */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 8019BB0D5E43366265263E63 /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
+		};
+		BACB5A3430A959C56DACE252 /* Sentry-Dynamic */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = "Sentry-Dynamic";
 		};
 		BFCAC592454161FC864A0E22 /* Collections */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -11841,13 +11829,16 @@
 		};
 		EB04433BA86B28139D6D98D9 /* SwiftOGG */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2744FD0CDD593379371D1B4D /* XCRemoteSwiftPackageReference "swift-ogg" */;
 			productName = SwiftOGG;
 		};
 		F36212F34166403C093CD045 /* MatrixRustSDK */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = E8FF885BDF2287E8B6417C4B /* XCRemoteSwiftPackageReference "matrix-rust-components-swift" */;
 			productName = MatrixRustSDK;
+		};
+		F428E48DD6EC0A1D3EAFEF18 /* Sentry-Dynamic */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = "Sentry-Dynamic";
 		};
 		F96FF08DFC74EB0E03CDF57E /* SwiftState */ = {
 			isa = XCSwiftPackageProductDependency;

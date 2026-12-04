@@ -1,5 +1,4 @@
 {
-  "originHash" : "6a8baf2f2c9878bde5253dd29a60118bdfe3615dae1a11106351ccdec744549d",
   "pins" : [
     {
       "identity" : "compound-design-tokens",
@@ -190,15 +189,6 @@
       }
     },
     {
-      "identity" : "ogg-swift",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/vector-im/ogg-swift.git",
-      "state" : {
-        "revision" : "9d82ed838404f10b607a1a1689f404563e9115c3",
-        "version" : "0.8.3"
-      }
-    },
-    {
       "identity" : "opus-swift",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/vector-im/opus-swift",
@@ -214,15 +204,6 @@
       "state" : {
         "revision" : "d237d54a4a411966d99f95e54d7149e0d9ba1932",
         "version" : "3.94.3"
-      }
-    },
-    {
-      "identity" : "sentry-apple-binaries",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/getsentry/sentry-apple-binaries",
-      "state" : {
-        "revision" : "d25405c4f0d1327017f85407a91464a13e5e5a85",
-        "version" : "9.33.0"
       }
     },
     {
@@ -289,15 +270,6 @@
       }
     },
     {
-      "identity" : "swift-ogg",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/element-hq/swift-ogg",
-      "state" : {
-        "revision" : "a00a22b90f6230d2d3a75a18adef97a3603d9d28",
-        "version" : "0.0.4"
-      }
-    },
-    {
       "identity" : "swift-snapshot-testing",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pointfreeco/swift-snapshot-testing",
@@ -361,5 +333,5 @@
       }
     }
   ],
-  "version" : 3
+  "version" : 2
 }

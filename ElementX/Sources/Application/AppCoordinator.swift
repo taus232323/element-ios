@@ -16,7 +16,6 @@ import SwiftUI
 import Version
 
 // Arcana invite helpers push this slightly over the upstream limit.
-// swiftlint:disable type_body_length
 class AppCoordinator: AppCoordinatorProtocol, NotificationManagerDelegate, SecureWindowManagerDelegate {
     private let stateMachine: AppCoordinatorStateMachine
     private let navigationRootCoordinator: NavigationRootCoordinator

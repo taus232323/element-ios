@@ -26,7 +26,7 @@ final class RoomSummaryProviderTests {
         case missingRoomInfo
     }
     
-    @Test
+    @Test("Default filters apply to the room list")
     func defaultRustFilters() async {
         // Given a new room provider.
         setup()
@@ -45,7 +45,7 @@ final class RoomSummaryProviderTests {
         #expect(dynamicEntriesController.setFilterKindReceivedInvocations.last == .all(filters: [.all(filters: [.favourite, .joined])] + baseFilters))
     }
     
-    @Test
+    @Test("A joined-only list keeps its membership filter while searching")
     func joinedRoomsOnlyRustFilters() async {
         // Given a new room provider that only includes joined rooms.
         setup(includesOnlyJoinedRooms: true)
@@ -62,7 +62,7 @@ final class RoomSummaryProviderTests {
         #expect(dynamicEntriesController.setFilterKindReceivedInvocations.last == .all(filters: [.normalizedMatchRoomName(pattern: "Foundation")] + baseFilters + [.joined]))
     }
     
-    @Test
+    @Test("A filter set before the room list is attached is applied when it attaches")
     func filterSetBeforeTheRoomListIsKept() async {
         // Given a new room provider that is filtered before it has a room list.
         setup(setsRoomList: false)
@@ -77,7 +77,7 @@ final class RoomSummaryProviderTests {
         #expect(dynamicEntriesController.setFilterKindReceivedInvocations.last == .all(filters: [.normalizedMatchRoomName(pattern: "Foundation")] + baseFilters))
     }
     
-    @Test
+    @Test("Low-priority rooms are hidden unless their filter is selected")
     func lowPriorityRustFilters() async {
         // Given a new room provider with the low priority filter enabled.
         setup(isLowPriorityFilterEnabled: true)
@@ -105,7 +105,7 @@ final class RoomSummaryProviderTests {
         #expect(dynamicEntriesController.setFilterKindReceivedInvocations.last == .all(filters: [.all(filters: [.category(expect: .group), .joined])] + baseFilters + [.nonLowPriority]))
     }
     
-    @Test
+    @Test("Room identifiers are combined with the active filters")
     func roomIdentifierFilters() async {
         setup()
         await Task.yield()
@@ -123,7 +123,7 @@ final class RoomSummaryProviderTests {
         #expect(dynamicEntriesController.setFilterKindReceivedInvocations.last == .all(filters: [.all(filters: [.favourite, .joined])] + baseFilters + [.identifiers(identifiers: ["SomeRoom"])]))
     }
     
-    @Test
+    @Test("Reaching the bottom requests the next page once")
     func reachingTheBottomAddsAPage() async throws {
         // Given a provider showing its first page of rooms.
         setup(roomListPageSize: 10)
@@ -142,7 +142,7 @@ final class RoomSummaryProviderTests {
         #expect(dynamicEntriesController.addOnePageCallsCount == 1)
     }
     
-    @Test
+    @Test("Scrolling near the bottom prefetches the next page")
     func scrollingNearTheBottomPrefetchesAPage() async throws {
         // Given a provider showing its first page of rooms.
         setup(roomListPageSize: 10)
@@ -161,7 +161,7 @@ final class RoomSummaryProviderTests {
         #expect(dynamicEntriesController.addOnePageCallsCount == 1)
     }
     
-    @Test
+    @Test("Reaching the top does not request another page")
     func reachingTheTopDoesNotAddAPage() async throws {
         // Given a provider with fewer rooms than half a page.
         setup(roomListPageSize: 10)
@@ -174,12 +174,52 @@ final class RoomSummaryProviderTests {
         #expect(dynamicEntriesController.addOnePageCallsCount == 0)
     }
     
+    @Test("A room moves to the top when the SDK reorders it during a notification settings rebuild")
+    func roomReorderDuringRebuild() async throws {
+        let notificationSettings = NotificationSettingsProxyMock(with: .init())
+        setup(notificationSettings: notificationSettings)
+        try await loadRooms(count: 2)
+        
+        let rooms = roomSummaryProvider.roomListPublisher.value
+        let firstRoom = try #require(rooms.first?.room as? RoomSDKMock)
+        let secondRoom = try #require(rooms.last?.room)
+        let listener = try #require(roomList.entriesWithDynamicAdaptersPageSizeListenerReceivedArguments?.listener)
+        let expectedOrder = rooms.reversed().map(\.id)
+        
+        let (rebuildStarted, rebuildStartedContinuation) = AsyncStream<Void>.makeStream()
+        let (resumeRebuild, resumeRebuildContinuation) = AsyncStream<Void>.makeStream()
+        defer { resumeRebuildContinuation.finish() }
+        
+        firstRoom.latestEventClosure = { @Sendable in
+            rebuildStartedContinuation.yield(())
+            rebuildStartedContinuation.finish()
+            var iterator = resumeRebuild.makeAsyncIterator()
+            _ = await iterator.next()
+            return .none
+        }
+        
+        let started = deferFulfillment(rebuildStarted) { _ in true }
+        notificationSettings.callbacks.send(.settingsDidChange)
+        notificationSettings.callbacks.send(.settingsDidChange)
+        try await started.fulfill()
+        
+        let roomListPublisher = roomSummaryProvider.roomListPublisher
+        let prematureReorder = deferFailure(roomListPublisher, timeout: .seconds(1)) { $0.map(\.id) == expectedOrder }
+        listener.onUpdate(roomEntriesUpdate: [.remove(index: 1), .insert(index: 0, value: secondRoom)])
+        try await prematureReorder.fulfill()
+        
+        let reordered = deferFulfillment(roomListPublisher) { $0.map(\.id) == expectedOrder }
+        resumeRebuildContinuation.finish()
+        try await reordered.fulfill()
+    }
+    
     // MARK: - Helpers
     
     private func setup(isLowPriorityFilterEnabled: Bool = false,
                        includesOnlyJoinedRooms: Bool = false,
                        roomListPageSize: UInt32 = 100,
-                       setsRoomList: Bool = true) {
+                       setsRoomList: Bool = true,
+                       notificationSettings: NotificationSettingsProxyMock = .init(with: .init())) {
         userSettings = UserSettings.mock()
         userSettings.app.lowPriorityFilterEnabled = isLowPriorityFilterEnabled
         
@@ -195,7 +235,7 @@ final class RoomSummaryProviderTests {
                                                   name: "Test",
                                                   includesOnlyJoinedRooms: includesOnlyJoinedRooms,
                                                   roomListPageSize: roomListPageSize,
-                                                  notificationSettings: NotificationSettingsProxyMock(with: .init()),
+                                                  notificationSettings: notificationSettings,
                                                   userSettings: userSettings)
         
         dynamicEntriesController = RoomListDynamicEntriesControllerSDKMock()

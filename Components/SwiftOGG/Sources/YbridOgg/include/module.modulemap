@@ -1,0 +1,4 @@
+module YbridOgg {
+    header "ogg/ogg.h"
+    export *
+}

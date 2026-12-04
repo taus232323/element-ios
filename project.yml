@@ -52,7 +52,7 @@ settings:
   ENABLE_USER_SCRIPT_SANDBOXING: false
   APP_NAME: Arcana
   KEYCHAIN_ACCESS_GROUP_IDENTIFIER: "$(DEVELOPMENT_TEAM).$(BASE_BUNDLE_IDENTIFIER)"
-  MARKETING_VERSION: 26.11.4
+  MARKETING_VERSION: 26.12.3
   CURRENT_PROJECT_VERSION: 1
   SUPPORTS_MACCATALYST: false
   ARCHS: arm64
@@ -101,9 +101,7 @@ packages:
     # exactVersion: 1.5.0
     # path: ../emojibase-bindings
   SwiftOGG:
-    url: https://github.com/element-hq/swift-ogg
-    exactVersion: 0.0.4
-    # path: ../swift-ogg
+    path: Components/SwiftOGG
   WysiwygComposer:
     url: https://github.com/element-hq/matrix-rich-text-editor-swift
     exactVersion: 2.42.1
@@ -156,8 +154,7 @@ packages:
     url: https://github.com/PostHog/posthog-ios
     exactVersion: 3.94.3
   Sentry:
-    url: https://github.com/getsentry/sentry-apple-binaries
-    exactVersion: 9.33.0
+    path: Components/Sentry
   SnapshotTesting:
     url: https://github.com/pointfreeco/swift-snapshot-testing
     exactVersion: 1.19.7

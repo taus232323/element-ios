@@ -28,9 +28,7 @@ public final nonisolated class CompoundUIColors: Sendable {
     /// access for temporary tokens while waiting for official ones to be formalised.
     private static let coreTokens = CompoundCoreUIColorTokens.self
     /// The main semantic tokens generated from the Style Dictionary.
-    ///
-    /// `nonisolated(unsafe)` so attributed-string builders can read off the main actor.
-    private nonisolated(unsafe) let tokens = CompoundUIColorTokens()
+    private let tokens = CompoundUIColorTokens()
     /// Runtime overrides for the `tokens` property.
     private let overrides = Mutex<[KeyPath<CompoundUIColorTokens, UIColor> & Sendable: UIColor]>(.init())
     
