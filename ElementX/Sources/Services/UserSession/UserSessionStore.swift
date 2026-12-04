@@ -140,6 +140,11 @@ class UserSessionStore: UserSessionStoreProtocol {
         }
     }
     
+    func lastSelectedDate(for userID: String) -> Date? {
+        guard let credentials = keychainController.restorationTokens().first(where: { $0.userID == userID }) else { return nil }
+        return configuredUserSettings(for: credentials).account.lastSelectedDate
+    }
+    
     // MARK: - Private
     
     /// The account's settings, with the hooks for its homeserver applied.

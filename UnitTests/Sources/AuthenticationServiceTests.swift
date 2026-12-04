@@ -115,7 +115,8 @@ struct AuthenticationServiceTests {
         let configuration = ClientFactoryMock.Configuration()
         let clientFactory = ClientFactoryMock(configuration)
         
-        client = try #require(configuration.homeserverClients[serverNameOrBaseURL])
+        let client = try #require(configuration.homeserverClients[serverNameOrBaseURL])
+        self.client = client
         encryption = EncryptionSDKMock()
         client.encryptionReturnValue = encryption
         

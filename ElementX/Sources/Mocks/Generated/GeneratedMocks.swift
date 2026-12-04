@@ -16249,6 +16249,48 @@ nonisolated class UserSessionStoreMock: UserSessionStoreProtocol, @unchecked Sen
         logoutUserIDReceivedInvocationsLock.withLock { logoutUserIDUnderlyingReceivedInvocations.append(userID) }
         logoutUserIDClosure?(userID)
     }
+    //MARK: - lastSelectedDate
+
+    private let lastSelectedDateForCallsCountLock = NSLock()
+    private nonisolated(unsafe) var lastSelectedDateForUnderlyingCallsCount = 0
+    var lastSelectedDateForCallsCount: Int {
+        get { lastSelectedDateForCallsCountLock.withLock { lastSelectedDateForUnderlyingCallsCount } }
+        set { lastSelectedDateForCallsCountLock.withLock { lastSelectedDateForUnderlyingCallsCount = newValue } }
+    }
+    var lastSelectedDateForCalled: Bool {
+        return lastSelectedDateForCallsCount > 0
+    }
+    private let lastSelectedDateForReceivedUserIDLock = NSLock()
+    private nonisolated(unsafe) var lastSelectedDateForUnderlyingReceivedUserID: String?
+    var lastSelectedDateForReceivedUserID: String? {
+        get { lastSelectedDateForReceivedUserIDLock.withLock { lastSelectedDateForUnderlyingReceivedUserID } }
+        set { lastSelectedDateForReceivedUserIDLock.withLock { lastSelectedDateForUnderlyingReceivedUserID = newValue } }
+    }
+    private let lastSelectedDateForReceivedInvocationsLock = NSLock()
+    private nonisolated(unsafe) var lastSelectedDateForUnderlyingReceivedInvocations: [String] = []
+    var lastSelectedDateForReceivedInvocations: [String] {
+        get { lastSelectedDateForReceivedInvocationsLock.withLock { lastSelectedDateForUnderlyingReceivedInvocations } }
+        set { lastSelectedDateForReceivedInvocationsLock.withLock { lastSelectedDateForUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let lastSelectedDateForReturnValueLock = NSLock()
+    private nonisolated(unsafe) var lastSelectedDateForUnderlyingReturnValue: Date?
+    var lastSelectedDateForReturnValue: Date? {
+        get { lastSelectedDateForReturnValueLock.withLock { lastSelectedDateForUnderlyingReturnValue } }
+        set { lastSelectedDateForReturnValueLock.withLock { lastSelectedDateForUnderlyingReturnValue = newValue } }
+    }
+    nonisolated(unsafe) var lastSelectedDateForClosure: ((String) -> Date?)?
+
+    func lastSelectedDate(for userID: String) -> Date? {
+        lastSelectedDateForCallsCountLock.withLock { lastSelectedDateForUnderlyingCallsCount += 1 }
+        lastSelectedDateForReceivedUserID = userID
+        lastSelectedDateForReceivedInvocationsLock.withLock { lastSelectedDateForUnderlyingReceivedInvocations.append(userID) }
+        if let lastSelectedDateForClosure = lastSelectedDateForClosure {
+            return lastSelectedDateForClosure(userID)
+        } else {
+            return lastSelectedDateForReturnValue
+        }
+    }
 }
 nonisolated class VoiceMessageCacheMock: VoiceMessageCacheProtocol, @unchecked Sendable {
     var urlForRecording: URL {

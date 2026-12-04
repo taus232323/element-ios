@@ -133,7 +133,6 @@ class AppCoordinator: AppCoordinatorProtocol, NotificationManagerDelegate, Secur
                                                   appSettings: appSettings)
         userSessionManager = UserSessionManager(userSessionStore: userSessionStore,
                                                 userIDsSubject: userIDsSubject,
-                                                appSettings: appSettings,
                                                 notificationManager: notificationManager,
                                                 liveLocationManager: LiveLocationManager(appSettings: appSettings),
                                                 elementCallManager: elementCallManager,
@@ -1212,8 +1211,6 @@ private struct SnowEffect: ViewModifier {
             .onReceive(isEnabledPublisher) { isEnabled = $0 }
     }
 }
-
-// swiftlint:enable type_body_length
 
 private extension String {
     var isMatrixUserID: Bool {

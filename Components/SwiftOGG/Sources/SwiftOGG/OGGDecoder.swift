@@ -231,7 +231,7 @@ public class OGGDecoder {
         // update the sample rate choosing closest valid value to that present in the header.
         sampleRate = Self.getClosestValidSampleRate(inputRate: Int32(header.input_sample_rate))
 
-        var newDecoder: opus_decoder? = opus_multistream_decoder_create(sampleRate, channels, header.nb_streams, header.nb_coupled, &header.stream_map.0, &status)
+        let newDecoder: opus_decoder? = opus_multistream_decoder_create(sampleRate, channels, header.nb_streams, header.nb_coupled, &header.stream_map.0, &status)
         
         if status != OpusError.okay.rawValue {
             throw OpusError.badArgument

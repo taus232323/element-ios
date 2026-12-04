@@ -25,7 +25,7 @@ struct RootFlowCoordinatorTests {
     
     private let rootFlowCoordinator: RootFlowCoordinator
     
-    init() {
+    init() throws {
         clientProxy = ClientProxyMock(.init(userID: "@alice:matrix.org",
                                             deviceID: "alice-device-id",
                                             roomSummaryProvider: RoomSummaryProviderMock(.init(state: .loaded([RoomSummary].mockRooms + .mockInvites)))))
@@ -38,7 +38,8 @@ struct RootFlowCoordinatorTests {
         
         elementCallManager = ElementCallManagerMock(.init(actionsPublisher: callManagerActions.eraseToAnyPublisher()))
         let appMediator = AppMediatorMock(.init())
-        (appMediator.windowManager as? WindowManagerMock)?.mainWindow = UIWindow()
+        let scene = try #require(UIApplication.shared.connectedScenes.first as? UIWindowScene)
+        (appMediator.windowManager as? WindowManagerMock)?.mainWindow = UIWindow(windowScene: scene)
         
         rootFlowCoordinator = RootFlowCoordinator(navigationRootCoordinator: navigationRootCoordinator,
                                                   userSessionManager: userSessionManager,

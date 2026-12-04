@@ -7,13 +7,13 @@
 
 @testable import Arcana
 import Combine
+import Foundation
 import Testing
 
 @MainActor
 struct UserSessionManagerTests {
     let userSessionStore = UserSessionStoreMock()
     let userSessionMigrator = UserSessionMigratorMock(.init())
-    let appSettings = AppSettings.volatile()
     let notificationManager = NotificationManagerMock()
     let liveLocationManager = LiveLocationManagerMock()
     let elementCallManager = ElementCallManagerMock()
@@ -21,8 +21,11 @@ struct UserSessionManagerTests {
     
     @Test("Accounts are ordered by when they were last selected")
     func accountOrder() {
-        appSettings.userSettings(for: "@alice:matrix.org").account.lastSelectedDate = .now.addingTimeInterval(-60)
-        appSettings.userSettings(for: "@bob:matrix.org").account.lastSelectedDate = .now
+        let lastSelectedDates: [String: Date] = [
+            "@alice:matrix.org": .now.addingTimeInterval(-60),
+            "@bob:matrix.org": .now
+        ]
+        userSessionStore.lastSelectedDateForClosure = { lastSelectedDates[$0] }
         
         // Accounts that were never selected (e.g. after upgrading from a single account) come last.
         let manager = makeManager(userIDs: ["@dave:matrix.org", "@alice:matrix.org", "@carol:matrix.org", "@bob:matrix.org"])
@@ -575,7 +578,6 @@ struct UserSessionManagerTests {
         userSessionStore.userIDs = userIDs
         return UserSessionManager(userSessionStore: userSessionStore,
                                   userIDsSubject: userIDsSubject,
-                                  appSettings: appSettings,
                                   notificationManager: notificationManager,
                                   liveLocationManager: liveLocationManager,
                                   elementCallManager: elementCallManager,

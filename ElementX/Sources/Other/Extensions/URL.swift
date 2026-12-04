@@ -228,6 +228,7 @@ nonisolated extension URL {
     
     // Opens the URL in the system browser, adding the app's universal-link bypass flag when possible.
     #if !APP_EXTENSION
+    @MainActor
     func openInSystemBrowser() {
         UIApplication.shared.open(browserSafeURL)
     }

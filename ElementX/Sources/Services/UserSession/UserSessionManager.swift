@@ -16,7 +16,6 @@ import OrderedCollections
 /// to its callbacks, rather than changing accounts themselves. Flows only receive the `UserSessionDetails` of its sessions.
 final class UserSessionManager: UserSessionManagerProtocol {
     private let userSessionStore: UserSessionStoreProtocol
-    private let appSettings: AppSettings
     private let notificationManager: NotificationManagerProtocol
     private let liveLocationManager: LiveLocationManagerProtocol
     private let elementCallManager: ElementCallManagerProtocol
@@ -74,7 +73,6 @@ final class UserSessionManager: UserSessionManagerProtocol {
     
     init(userSessionStore: UserSessionStoreProtocol,
          userIDsSubject: CurrentValueSubject<[String], Never>,
-         appSettings: AppSettings,
          notificationManager: NotificationManagerProtocol,
          liveLocationManager: LiveLocationManagerProtocol,
          elementCallManager: ElementCallManagerProtocol,
@@ -82,16 +80,14 @@ final class UserSessionManager: UserSessionManagerProtocol {
          signposter: Signposter) {
         self.userSessionStore = userSessionStore
         self.userIDsSubject = userIDsSubject
-        self.appSettings = appSettings
         self.notificationManager = notificationManager
         self.liveLocationManager = liveLocationManager
         self.elementCallManager = elementCallManager
         self.userSessionMigrator = userSessionMigrator
         self.signposter = signposter
         
-        #warning("We shouldn't call appSettings.userSettings(for:), they must only come from a user session.")
         let userIDs = userSessionStore.userIDs
-            .map { (userID: $0, lastSelectedDate: appSettings.userSettings(for: $0).account.lastSelectedDate) }
+            .map { (userID: $0, lastSelectedDate: userSessionStore.lastSelectedDate(for: $0)) }
             .sorted { lhs, rhs in
                 switch (lhs.lastSelectedDate, rhs.lastSelectedDate) {
                 case let (lhsDate?, rhsDate?) where lhsDate != rhsDate: lhsDate > rhsDate

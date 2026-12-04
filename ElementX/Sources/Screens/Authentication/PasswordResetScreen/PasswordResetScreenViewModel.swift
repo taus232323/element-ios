@@ -48,7 +48,7 @@ final class PasswordResetScreenViewModel: PasswordResetScreenViewModelType, Pass
     
     private func submit() {
         startLoading()
-        Task {
+        Task { [self] in
             switch state.step {
             case .email:
                 switch await authenticationService.startNativePasswordReset(email: state.bindings.email) {

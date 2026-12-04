@@ -45,6 +45,19 @@ struct UserSessionStoreTests {
         #expect(store.userIDs == ["@alice:matrix.org", "@bob:matrix.org"])
     }
     
+    @Test("The last selected date is read for accounts with stored credentials")
+    func lastSelectedDate() {
+        let aliceDate = Date.now.addingTimeInterval(-60)
+        keychainController.restorationTokensReturnValue = [makeCredentials(sessionDirectories: .init(), userID: "@alice:matrix.org"),
+                                                           makeCredentials(sessionDirectories: .init(), userID: "@bob:matrix.org")]
+        appSettings.userSettings(for: "@alice:matrix.org").account.lastSelectedDate = aliceDate
+        appSettings.userSettings(for: "@carol:matrix.org").account.lastSelectedDate = .now
+        
+        #expect(store.lastSelectedDate(for: "@alice:matrix.org") == aliceDate)
+        #expect(store.lastSelectedDate(for: "@bob:matrix.org") == nil)
+        #expect(store.lastSelectedDate(for: "@carol:matrix.org") == nil)
+    }
+    
     // MARK: - Restoration
     
     @Test("Restoring an account without credentials fails")

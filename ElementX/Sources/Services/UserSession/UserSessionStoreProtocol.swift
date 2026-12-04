@@ -38,4 +38,7 @@ protocol UserSessionStoreProtocol {
     
     /// Deletes the credentials, data and settings of the given account.
     func logout(userID: String)
+    
+    /// When the given account was last selected, if ever.
+    func lastSelectedDate(for userID: String) -> Date?
 }

@@ -165,7 +165,10 @@ public class OGGEncoder {
     }
 
     public func encode(pcm: Data) throws {
-        try pcm.withUnsafeBytes { (bytes: UnsafePointer<Int16>) in
+        try pcm.withUnsafeBytes { rawBuffer in
+            guard let bytes = rawBuffer.bindMemory(to: Int16.self).baseAddress else {
+                return
+            }
             try encode(pcm: bytes, count: pcm.count)
         }
     }
@@ -193,22 +196,9 @@ public class OGGEncoder {
                 throw OpusError.internalError
             }
 
-            // construct ogg packet with opus frame
-            var packet = ogg_packet()
+            // construct ogg packet with opus frame and add it to the stream
             granulePosition += Int64(frameSize * 48000 / opusRate)
-            packet.packet = UnsafeMutablePointer<UInt8>(mutating: opus)
-            packet.bytes = Int(numBytes)
-            packet.b_o_s = 0
-            packet.e_o_s = 0
-            packet.granulepos = granulePosition
-            packet.packetno = Int64(packetNumber)
-            packetNumber += 1
-
-            // add packet to ogg stream
-            let status = ogg_stream_packetin(&stream, &packet)
-            guard status == 0 else {
-                throw OggError.internalError
-            }
+            try appendPacket(opus: &opus, length: numBytes)
 
             // advance pcm buffer
             let bytesEncoded = Int(frameSize) * Int(pcmBytesPerFrame)
@@ -243,32 +233,10 @@ public class OGGEncoder {
         pcm = pcm.advanced(by: toAppend / MemoryLayout<Int16>.stride)
         bytes -= toAppend
 
-        // encode an opus frame
-        var opus = [UInt8](repeating: 0, count: Int(maxFrameSize))
-        var numBytes: opus_int32 = 0
-        try pcmCache.withUnsafeBytes { (cache: UnsafePointer<Int16>) in
-            numBytes = opus_encode(encoder, cache, frameSize, &opus, maxFrameSize)
-            guard numBytes >= 0 else {
-                throw OpusError.internalError
-            }
-        }
-
-        // construct ogg packet with opus frame
-        var packet = ogg_packet()
+        // encode an opus frame and add it to the ogg stream
+        var (opus, numBytes) = try encodeCachedFrame()
         granulePosition += Int64(frameSize * 48000 / opusRate)
-        packet.packet = UnsafeMutablePointer<UInt8>(mutating: opus)
-        packet.bytes = Int(numBytes)
-        packet.b_o_s = 0
-        packet.e_o_s = 0
-        packet.granulepos = granulePosition
-        packet.packetno = Int64(packetNumber)
-        packetNumber += 1
-
-        // add packet to ogg stream
-        let status = ogg_stream_packetin(&stream, &packet)
-        guard status == 0 else {
-            throw OggError.internalError
-        }
+        try appendPacket(opus: &opus, length: numBytes)
 
         // reset cache
         pcmCache = Data()
@@ -291,33 +259,44 @@ public class OGGEncoder {
         let padding = [UInt8](repeating: 0, count: toAppend)
         pcmCache.append(padding, count: toAppend)
 
-        // encode an opus frame
+        // encode an opus frame and add it to the ogg stream
+        var (opus, numBytes) = try encodeCachedFrame()
+        try appendPacket(opus: &opus, length: numBytes, isEndOfStream: true)
+
+        return bitstream(flush: true)
+    }
+
+    private func encodeCachedFrame() throws -> (opus: [UInt8], length: opus_int32) {
         var opus = [UInt8](repeating: 0, count: Int(maxFrameSize))
-        var numBytes: opus_int32 = 0
-        try pcmCache.withUnsafeBytes { (cache: UnsafePointer<Int16>) in
-            numBytes = opus_encode(encoder, cache, frameSize, &opus, maxFrameSize)
+        let numBytes = try pcmCache.withUnsafeBytes { rawBuffer in
+            guard let cache = rawBuffer.bindMemory(to: Int16.self).baseAddress else {
+                throw OpusError.internalError
+            }
+            let numBytes = opus_encode(encoder, cache, frameSize, &opus, maxFrameSize)
             guard numBytes >= 0 else {
                 throw OpusError.internalError
             }
+            return numBytes
         }
+        return (opus, numBytes)
+    }
 
-        // construct ogg packet with opus frame
-        var packet = ogg_packet()
-        packet.packet = UnsafeMutablePointer<UInt8>(mutating: opus)
-        packet.bytes = Int(numBytes)
-        packet.b_o_s = 0
-        packet.e_o_s = 1
-        packet.granulepos = granulePosition
-        packet.packetno = Int64(packetNumber)
-        packetNumber += 1
+    private func appendPacket(opus: inout [UInt8], length: opus_int32, isEndOfStream: Bool = false) throws {
+        try opus.withUnsafeMutableBufferPointer { buffer in
+            var packet = ogg_packet()
+            packet.packet = buffer.baseAddress
+            packet.bytes = Int(length)
+            packet.b_o_s = 0
+            packet.e_o_s = isEndOfStream ? 1 : 0
+            packet.granulepos = granulePosition
+            packet.packetno = Int64(packetNumber)
+            packetNumber += 1
 
-        // add packet to ogg stream
-        let status = ogg_stream_packetin(&stream, &packet)
-        guard status == 0 else {
-            throw OggError.internalError
+            let status = ogg_stream_packetin(&stream, &packet)
+            guard status == 0 else {
+                throw OggError.internalError
+            }
         }
-
-        return bitstream(flush: true)
     }
 
     private func assemblePages(flush: Bool = false, fillBytes: Int32? = nil) {

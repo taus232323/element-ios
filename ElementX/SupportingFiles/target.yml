@@ -224,6 +224,19 @@ targets:
         else
             echo "warning: SwiftFormat not installed, download from https://github.com/nicklockwood/SwiftFormat"
         fi
+    - name: 🩹 Generate YbridOpus dSYM
+      runOnlyWhenInstalling: true
+      basedOnDependencyAnalysis: false
+      shell: /bin/sh
+      script: |
+        if [ "${DEBUG_INFORMATION_FORMAT}" != "dwarf-with-dsym" ]; then
+            exit 0
+        fi
+        YBRID_OPUS="${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/YbridOpus.framework/YbridOpus"
+        if [ -f "$YBRID_OPUS" ]; then
+            xcrun dsymutil "$YBRID_OPUS" -o "${DWARF_DSYM_FOLDER_PATH}/YbridOpus.framework.dSYM" 2>&1 | grep -v "warning: no debug symbols in executable" || true
+            test -d "${DWARF_DSYM_FOLDER_PATH}/YbridOpus.framework.dSYM"
+        fi
 
     dependencies:
     - target: NSE

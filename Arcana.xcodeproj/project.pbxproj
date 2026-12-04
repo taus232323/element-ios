@@ -1960,7 +1960,6 @@
 		179055B00A77348587DDE9B8 /* ComposerDraftServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerDraftServiceProtocol.swift; sourceTree = "<group>"; };
 		17CDFD9981518B92653E6DB0 /* BlockedUsersScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockedUsersScreen.swift; sourceTree = "<group>"; };
 		17DDF8408F217B2ABD3C8F45 /* TextBasedRoomTimelineItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextBasedRoomTimelineItem.swift; sourceTree = "<group>"; };
-		17F2803196A27534947C84EE /* SwiftOGG */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SwiftOGG; path = Components/SwiftOGG; sourceTree = SOURCE_ROOT; };
 		18359B38308E7576904483C3 /* SettingsScreenViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreenViewModelTests.swift; sourceTree = "<group>"; };
 		184184A8058065CDFA45E01A /* CXCallControllerMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CXCallControllerMock.swift; sourceTree = "<group>"; };
 		18F03634F16BC540F6C09FF7 /* CallInviteRoomTimelineItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallInviteRoomTimelineItem.swift; sourceTree = "<group>"; };
@@ -4291,7 +4290,6 @@
 				43DA53473ADCCAB626A2F69A /* BuildExtensions */,
 				6EB779A4820CDD65B13C4DE4 /* compound-ios */,
 				2F3F8EF9AA8C781A3BE6732D /* Sentry */,
-				17F2803196A27534947C84EE /* SwiftOGG */,
 			);
 			name = Packages;
 			sourceTree = "<group>";
@@ -8007,6 +8005,7 @@
 				8CCBEEB3011C5E482FE465FB /* Embed Frameworks */,
 				F01547E3A952E537239B1362 /* ⚠️ SwiftLint */,
 				98D0750C3FCE893B6B1CBE64 /* 🧹 SwiftFormat */,
+				6FB3A0CFC6E541B8BFF6CAC0 /* 🩹 Generate YbridOpus dSYM */,
 			);
 			buildRules = (
 			);
@@ -8486,6 +8485,25 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "export PATH=\"$PATH:/opt/homebrew/bin\"\nif which sourcery >/dev/null; then\n    sourcery --config Tools/Sourcery/TestablePreviewsDictionary.yml\n    sourcery --config Tools/Sourcery/AccessibilityTests.yml\nelse\n    echo \"warning: Sourcery not installed, run swift run --package-path Tools tools setup-project\"\nfi\n";
+		};
+		6FB3A0CFC6E541B8BFF6CAC0 /* 🩹 Generate YbridOpus dSYM */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "🩹 Generate YbridOpus dSYM";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 1;
+			shellPath = /bin/sh;
+			shellScript = "if [ \"${DEBUG_INFORMATION_FORMAT}\" != \"dwarf-with-dsym\" ]; then\n    exit 0\nfi\nYBRID_OPUS=\"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/YbridOpus.framework/YbridOpus\"\nif [ -f \"$YBRID_OPUS\" ]; then\n    xcrun dsymutil \"$YBRID_OPUS\" -o \"${DWARF_DSYM_FOLDER_PATH}/YbridOpus.framework.dSYM\" 2>&1 | grep -v \"warning: no debug symbols in executable\" || true\n    test -d \"${DWARF_DSYM_FOLDER_PATH}/YbridOpus.framework.dSYM\"\nfi\n";
 		};
 		98D0750C3FCE893B6B1CBE64 /* 🧹 SwiftFormat */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -11675,6 +11693,7 @@
 		};
 		8099F3784B8D3BB69708C898 /* SwiftOGG */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = 4871FA10908F20A788105C4C;
 			productName = SwiftOGG;
 		};
 		85D6D2E8ED86F34E1E45776E /* LRUCache */ = {
@@ -11829,6 +11848,7 @@
 		};
 		EB04433BA86B28139D6D98D9 /* SwiftOGG */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = 4871FA10908F20A788105C4C;
 			productName = SwiftOGG;
 		};
 		F36212F34166403C093CD045 /* MatrixRustSDK */ = {

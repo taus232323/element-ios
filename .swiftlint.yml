@@ -4,6 +4,7 @@ disabled_rules:
   - redundant_discardable_let
   - identifier_name
   - void_function_in_ternary
+  - todo
 
 opt_in_rules:
   - force_unwrapping

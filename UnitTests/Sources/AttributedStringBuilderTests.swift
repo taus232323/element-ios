@@ -148,7 +148,7 @@ struct AttributedStringBuilderTests {
         
         let attributedString = try #require(attributedStringBuilder.fromHTML(htmlString), "Could not build the attributed string")
         
-        #expect(attributedString.suppressedAttachment == nil,
+        #expect(attributedString.attachments.isEmpty,
                 "iFrame attachments should be removed as they're not included in the allowedHTMLTags array.")
     }
     
@@ -391,11 +391,11 @@ struct AttributedStringBuilderTests {
     func userPermalinkMentionAtachment() {
         let string = "https://matrix.to/#/@test:matrix.org"
         let attributedStringFromHTML = attributedStringBuilder.fromHTML(string)
-        #expect(attributedStringFromHTML?.suppressedAttachment != nil)
+        #expect(attributedStringFromHTML?.attachments.first != nil)
         #expect(attributedStringFromHTML?.userID == "@test:matrix.org")
         #expect(attributedStringFromHTML?.link?.absoluteString == string)
         let attributedStringFromPlain = attributedStringBuilder.fromPlain(string)
-        #expect(attributedStringFromPlain?.suppressedAttachment != nil)
+        #expect(attributedStringFromPlain?.attachments.first != nil)
         #expect(attributedStringFromPlain?.userID == "@test:matrix.org")
         #expect(attributedStringFromPlain?.link?.absoluteString == string)
     }
@@ -404,11 +404,11 @@ struct AttributedStringBuilderTests {
     func userIDMentionAtachment() {
         let string = "@test:matrix.org"
         let attributedStringFromHTML = attributedStringBuilder.fromHTML(string)
-        #expect(attributedStringFromHTML?.suppressedAttachment != nil)
+        #expect(attributedStringFromHTML?.attachments.first != nil)
         #expect(attributedStringFromHTML?.userID == "@test:matrix.org")
         #expect(attributedStringFromHTML?.link?.absoluteString == "https://matrix.to/#/@test:matrix.org")
         let attributedStringFromPlain = attributedStringBuilder.fromPlain(string)
-        #expect(attributedStringFromPlain?.suppressedAttachment != nil)
+        #expect(attributedStringFromPlain?.attachments.first != nil)
         #expect(attributedStringFromPlain?.userID == "@test:matrix.org")
         #expect(attributedStringFromPlain?.link?.absoluteString == "https://matrix.to/#/@test:matrix.org")
     }
@@ -417,11 +417,11 @@ struct AttributedStringBuilderTests {
     func roomIDPermalinkMentionAttachment() {
         let string = "https://matrix.to/#/!test:matrix.org"
         let attributedStringFromHTML = attributedStringBuilder.fromHTML(string)
-        #expect(attributedStringFromHTML?.suppressedAttachment != nil)
+        #expect(attributedStringFromHTML?.attachments.first != nil)
         #expect(attributedStringFromHTML?.roomID == "!test:matrix.org")
         #expect(attributedStringFromHTML?.link?.absoluteString == string)
         let attributedStringFromPlain = attributedStringBuilder.fromPlain(string)
-        #expect(attributedStringFromPlain?.suppressedAttachment != nil)
+        #expect(attributedStringFromPlain?.attachments.first != nil)
         #expect(attributedStringFromHTML?.roomID == "!test:matrix.org")
         #expect(attributedStringFromPlain?.link?.absoluteString == string)
     }
@@ -430,11 +430,11 @@ struct AttributedStringBuilderTests {
     func roomAliasPermalinkMentionAttachment() {
         let string = "https://matrix.to/#/#test:matrix.org"
         let attributedStringFromHTML = attributedStringBuilder.fromHTML(string)
-        #expect(attributedStringFromHTML?.suppressedAttachment != nil)
+        #expect(attributedStringFromHTML?.attachments.first != nil)
         #expect(attributedStringFromHTML?.roomAlias == "#test:matrix.org")
         #expect(attributedStringFromHTML?.link?.absoluteString == "https://matrix.to/#/%23test:matrix.org")
         let attributedStringFromPlain = attributedStringBuilder.fromPlain(string)
-        #expect(attributedStringFromPlain?.suppressedAttachment != nil)
+        #expect(attributedStringFromPlain?.attachments.first != nil)
         #expect(attributedStringFromHTML?.roomAlias == "#test:matrix.org")
         #expect(attributedStringFromPlain?.link?.absoluteString == "https://matrix.to/#/%23test:matrix.org")
     }
@@ -443,11 +443,11 @@ struct AttributedStringBuilderTests {
     func roomAliasMentionAttachment() {
         let string = "#test:matrix.org"
         let attributedStringFromHTML = attributedStringBuilder.fromHTML(string)
-        #expect(attributedStringFromHTML?.suppressedAttachment != nil)
+        #expect(attributedStringFromHTML?.attachments.first != nil)
         #expect(attributedStringFromHTML?.roomAlias == "#test:matrix.org")
         #expect(attributedStringFromHTML?.link?.absoluteString == "https://matrix.to/#/%23test:matrix.org")
         let attributedStringFromPlain = attributedStringBuilder.fromPlain(string)
-        #expect(attributedStringFromPlain?.suppressedAttachment != nil)
+        #expect(attributedStringFromPlain?.attachments.first != nil)
         #expect(attributedStringFromHTML?.roomAlias == "#test:matrix.org")
         #expect(attributedStringFromPlain?.link?.absoluteString == "https://matrix.to/#/%23test:matrix.org")
     }
@@ -456,11 +456,11 @@ struct AttributedStringBuilderTests {
     func eventRoomIDPermalinkMentionAttachment() {
         let string = "https://matrix.to/#/!test:matrix.org/$test"
         let attributedStringFromHTML = attributedStringBuilder.fromHTML(string)
-        #expect(attributedStringFromHTML?.suppressedAttachment != nil)
+        #expect(attributedStringFromHTML?.attachments.first != nil)
         #expect(attributedStringFromHTML?.eventOnRoomID == .some(.init(roomID: "!test:matrix.org", eventID: "$test")))
         #expect(attributedStringFromHTML?.link?.absoluteString == string)
         let attributedStringFromPlain = attributedStringBuilder.fromPlain(string)
-        #expect(attributedStringFromPlain?.suppressedAttachment != nil)
+        #expect(attributedStringFromPlain?.attachments.first != nil)
         #expect(attributedStringFromPlain?.eventOnRoomID == .some(.init(roomID: "!test:matrix.org", eventID: "$test")))
         #expect(attributedStringFromPlain?.link?.absoluteString == string)
     }
@@ -469,11 +469,11 @@ struct AttributedStringBuilderTests {
     func eventRoomAliasPermalinkMentionAttachment() {
         let string = "https://matrix.to/#/#test:matrix.org/$test"
         let attributedStringFromHTML = attributedStringBuilder.fromHTML(string)
-        #expect(attributedStringFromHTML?.suppressedAttachment != nil)
+        #expect(attributedStringFromHTML?.attachments.first != nil)
         #expect(attributedStringFromHTML?.eventOnRoomAlias == .some(.init(alias: "#test:matrix.org", eventID: "$test")))
         #expect(attributedStringFromHTML?.link?.absoluteString == "https://matrix.to/#/%23test:matrix.org/$test")
         let attributedStringFromPlain = attributedStringBuilder.fromPlain(string)
-        #expect(attributedStringFromPlain?.suppressedAttachment != nil)
+        #expect(attributedStringFromPlain?.attachments.first != nil)
         #expect(attributedStringFromPlain?.eventOnRoomAlias == .some(.init(alias: "#test:matrix.org", eventID: "$test")))
         #expect(attributedStringFromPlain?.link?.absoluteString == "https://matrix.to/#/%23test:matrix.org/$test")
     }
@@ -569,7 +569,7 @@ struct AttributedStringBuilderTests {
         
         #expect(attributedString?.runs.count == 1)
         
-        #expect(attributedString?.suppressedAttachment == nil)
+        #expect(attributedString?.attachments.isEmpty == true)
     }
     
     @Test
@@ -579,7 +579,7 @@ struct AttributedStringBuilderTests {
         
         #expect(attributedString?.runs.count == 1)
         
-        #expect(attributedString?.suppressedAttachment == nil)
+        #expect(attributedString?.attachments.isEmpty == true)
     }
     
     @Test
@@ -589,7 +589,7 @@ struct AttributedStringBuilderTests {
         
         #expect(attributedString?.runs.count == 1)
         
-        #expect(attributedString?.suppressedAttachment == nil)
+        #expect(attributedString?.attachments.isEmpty == true)
     }
     
     @Test
@@ -599,35 +599,25 @@ struct AttributedStringBuilderTests {
         let string = "Hello @room, but especially hello to you \(url)"
         let attributedStringFromHTML = try #require(attributedStringBuilder.fromHTML(string), "Attributed string is nil")
         
-        var foundAttachments = 0
         var foundLink: URL?
         for run in attributedStringFromHTML.runs {
-            if run.suppressedAttachment != nil {
-                foundAttachments += 1
-            }
-            
             if let link = run.link {
                 foundLink = link
             }
         }
         #expect(foundLink == url)
-        #expect(foundAttachments == 2)
+        #expect(attributedStringFromHTML.attachments.count == 2)
         
         let attributedStringFromPlain = try #require(attributedStringBuilder.fromPlain(string), "Attributed string is nil")
         
-        foundAttachments = 0
         foundLink = nil
         for run in attributedStringFromPlain.runs {
-            if run.suppressedAttachment != nil {
-                foundAttachments += 1
-            }
-            
             if let link = run.link {
                 foundLink = link
             }
         }
         #expect(foundLink == url)
-        #expect(foundAttachments == 2)
+        #expect(attributedStringFromPlain.attachments.count == 2)
     }
     
     @Test
@@ -637,35 +627,25 @@ struct AttributedStringBuilderTests {
         let string = "\(url) @room"
         let attributedStringFromHTML = try #require(attributedStringBuilder.fromHTML(string), "Attributed string is nil")
         
-        var foundAttachments = 0
         var foundLink: URL?
         for run in attributedStringFromHTML.runs {
-            if run.suppressedAttachment != nil {
-                foundAttachments += 1
-            }
-            
             if let link = run.link {
                 foundLink = link
             }
         }
         #expect(foundLink == url)
-        #expect(foundAttachments == 2)
+        #expect(attributedStringFromHTML.attachments.count == 2)
         
         let attributedStringFromPlain = try #require(attributedStringBuilder.fromPlain(string), "Attributed string is nil")
         
-        foundAttachments = 0
         foundLink = nil
         for run in attributedStringFromPlain.runs {
-            if run.suppressedAttachment != nil {
-                foundAttachments += 1
-            }
-            
             if let link = run.link {
                 foundLink = link
             }
         }
         #expect(foundLink == url)
-        #expect(foundAttachments == 2)
+        #expect(attributedStringFromPlain.attachments.count == 2)
     }
     
     @Test
@@ -684,7 +664,7 @@ struct AttributedStringBuilderTests {
         let attributedString = try #require(attributedStringBuilder.fromHTML(htmlString), "Could not build the attributed string")
         
         #expect(String(attributedString.characters) == "Hey \u{FFFC}\u{FFFC}!")
-        let emoticons = attributedString.runs.compactMap { $0.suppressedAttachment as? EmoticonTextAttachment }
+        let emoticons = attributedString.attachments.compactMap { $0 as? EmoticonTextAttachment }
         #expect(emoticons.map(\.url) == [URL(string: "mxc://example.org/wave"), URL(string: "mxc://example.org/wave")])
         #expect(emoticons.map(\.accessibilityLabel) == [":wave:", ":wave:"])
     }
@@ -1136,47 +1116,19 @@ struct AttributedStringBuilderTests {
         let attributedString = try #require(attributedString, "Could not build the attributed string")
         
         #expect(attributedString.runs.count == expectedRuns)
-        
-        for run in attributedString.runs where run.suppressedAttachment != nil {
-            return
-        }
-        
-        Issue.record("Couldn't find expected value.")
+        #expect(!attributedString.attachments.isEmpty)
     }
 }
 
-// warning suppression
-// `NSTextAttachment` is marked `@_nonSendable(_assumed)` by Apple in the UIKit SDK, and
-// `ScopedAttributeContainer` (returned by `AttributedString.uiKit` and used by dynamic member
-// lookup on `AttributedString` and `AttributedString.Runs.Element`) is marked `Sendable`.
-// The compiler warns at every access point where a `@_nonSendable` value is read through a
-// `Sendable` container — regardless of Swift version or strict concurrency mode. There is no
-// compiler flag that suppresses this cleanly.
-//
-// Attempted fixes:
-// - `@MainActor` on the test class: does not help; the warning is not about actor isolation
-// - `@preconcurrency import UIKit`: does not help; the warning originates from the SDK type attribute
-// - Varying `-strict-concurrency` (targeted/complete) or `-swift-version` (5/6): all produce
-//   the same warning — confirmed via standalone `swiftc` repro
-//
-// The warning is safe to ignore here because no concurrency boundary is actually crossed —
-// the value is accessed synchronously within a single context and never escapes.
-//
-// These two extension properties consolidate 20+ warning sites across this file down to just
-// these two definitions taking the hit. This pattern is test-only; app code reads attachments
-// via `NSAttributedString.attribute(_:at:effectiveRange:)` which does not trigger the warning.
-
-// swiftformat:disable redundantSelf
-// self is not redundant here because these are NOT properties directly on the type, but on a
-// child through dynamicMember which requires the `self` for access
 private extension AttributedString {
-    var suppressedAttachment: NSTextAttachment? {
-        self.attachment
-    }
-}
-
-private extension AttributedString.Runs.Element {
-    var suppressedAttachment: NSTextAttachment? {
-        self.attachment
+    var attachments: [NSTextAttachment] {
+        let nsAttributedString = NSAttributedString(self)
+        var attachments = [NSTextAttachment]()
+        nsAttributedString.enumerateAttribute(.attachment, in: NSRange(location: 0, length: nsAttributedString.length)) { value, _, _ in
+            if let attachment = value as? NSTextAttachment {
+                attachments.append(attachment)
+            }
+        }
+        return attachments
     }
 }
